@@ -1008,7 +1008,7 @@ const SOLIO = [
       p.textContent = x.pts + ' pts' + (win ? ' ✓' : '');
       td.append(p);
       const c = document.createElement('span'); c.className = 'pr-hb-opp';
-      c.textContent = 'C: ' + x.cap + ' (' + x.capPts + ')';
+      c.textContent = 'C: ' + x.cap + ' (' + x.capPts * 2 + ' pts)';
       td.append(c);
       if (x.subs) { const s = document.createElement('span'); s.className = 'pr-hb-opp'; s.textContent = 'Auto-sub: ' + x.subs; td.append(s); }
       tr.append(td);
