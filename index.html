@@ -111,6 +111,29 @@ body {
 .pr-cmp .pr-best { font-weight: 600; }
 .pr-cmp .pr-n { display: block; font-size: .75rem; color: var(--muted); font-weight: 400; }
 .pr-cmp-foot { margin: .75rem 0 0; }
+.pr-cap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.pr-cap .pr-num { font-size: 2.2rem; }
+.pr-cap-h { background: var(--ok); } .pr-cap-r { background: var(--c0); } .pr-cap-b { background: var(--axis); }
+.pr-cap-bar { display: flex; height: .6rem; border-radius: 999px; overflow: hidden; margin: 1rem 0 .25rem; background: var(--grid); }
+.pr-cap-bar span { display: block; height: 100%; }
+.pr-hb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pr-hb td { vertical-align: top; }
+.pr-hb .pr-hb-opp { display: block; font-size: .8rem; color: var(--muted); }
+.pr-hb .pr-hb-res { display: block; margin-top: .1rem; font-size: .8rem; }
+.pr-hb .pr-ok { color: var(--ok); font-weight: 600; }
+.pr-hb .pr-miss { color: var(--muted); }
+.pr-cap-top { margin: .5rem 0 .75rem; }
+.pr-h3 { font-size: .95rem; font-weight: 500; margin: .5rem 0 .25rem; }
+.pr-cap-first td { font-weight: 600; }
+[hidden] { display: none !important; }
+.pr-out-H { color: var(--ok); font-weight: 600; } .pr-out-R { color: var(--fg); } .pr-out-B { color: var(--muted); }
+@media (max-width: 560px) { .pr-cap .pr-num { font-size: 1.7rem; } }
+.pr-tile, .pr-card { position: relative; scroll-margin-top: 1rem; }
+.pr-anchor { position: absolute; top: .55rem; right: .7rem; padding: .15rem .35rem; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: .95rem; font-weight: 500; line-height: 1; opacity: .35; transition: opacity .15s; }
+.pr-anchor:hover, .pr-anchor:focus-visible { opacity: 1; color: var(--fg); background: var(--grid); outline: none; }
+.pr-tile:hover > .pr-anchor, .pr-card:hover > .pr-anchor { opacity: .8; }
+.pr-anchor.pr-copied::after { content: "Link copied"; position: absolute; right: 0; top: 1.6rem; white-space: nowrap; font-size: .75rem; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .2rem .45rem; }
+.pr :target { box-shadow: 0 0 0 2px var(--c0); }
 .pr-foot { font-size: .8rem; color: var(--muted); }
 .pr-foot summary { cursor: pointer; }
 .pr-foot p { margin: .3rem 0 0; max-width: 70ch; }
@@ -128,17 +151,17 @@ body {
   </header>
 
   <section class="pr-tiles" aria-label="Season hit rates">
-    <div class="pr-tile">
+    <div class="pr-tile" id="result-right">
       <span class="pr-num"><span data-t="result_pct">—</span>%</span>
       <span class="pr-label">Result right</span>
       <span class="pr-sub"><span data-t="result_right">—</span> of <span data-t="matches">—</span> games: home win, draw or away win called correctly</span>
     </div>
-    <div class="pr-tile">
+    <div class="pr-tile" id="score-right">
       <span class="pr-num"><span data-t="score_pct">—</span>%</span>
       <span class="pr-label">Score right</span>
       <span class="pr-sub"><span data-t="score_right">—</span> of <span data-t="matches">—</span> games: both numbers spot on</span>
     </div>
-    <div class="pr-tile">
+    <div class="pr-tile" id="wrong-team">
       <span class="pr-num"><span data-t="reversed_pct">—</span>%</span>
       <span class="pr-label">Backed the wrong team</span>
       <span class="pr-sub">In <span data-t="reversed">—</span> of the <span data-t="winner_called">—</span> games where James picked a winner, the other team won</span>
@@ -151,12 +174,12 @@ body {
       <p class="pr-section-note">How often James’ calls came true. Each match counts twice, once for each team.</p>
     </div>
     <div class="pr-fpl-tiles">
-      <div class="pr-tile">
+      <div class="pr-tile" id="clean-sheets">
         <span class="pr-num"><span data-t="cs_called_pct">—</span>%</span>
         <span class="pr-label">Clean sheets</span>
         <span class="pr-sub"><span data-t="cs_right">—</span> of the <span data-t="cs_called">—</span> clean sheets James predicted were kept</span>
       </div>
-      <div class="pr-tile">
+      <div class="pr-tile" id="scoring-2-plus">
         <span class="pr-num"><span data-t="g2_called_pct">—</span>%</span>
         <span class="pr-label">Teams scoring 2+</span>
         <span class="pr-sub"><span data-t="g2_right">—</span> of the <span data-t="g2_called">—</span> times James had a team scoring 2+, it did</span>
@@ -166,7 +189,7 @@ body {
 
   <section class="pr-card" id="compare">
     <h2>How James compares</h2>
-    <p class="pr-note">James against Chris Sutton’s BBC predictions and Solio Analytics’ betting-market projections, over the <span data-t="cmp_matches">—</span> games all three predicted (gameweeks 1–<span data-t="cmp_last_gw">—</span>). Best in each row in bold.</p>
+    <p class="pr-note">James and Chris Sutton’s BBC predictions over the <span data-t="cmp_matches">—</span> games both predicted (gameweeks 1–<span data-t="cmp_last_gw">—</span>), next to Solio Analytics’ betting-market projections, which so far cover <span data-t="sol_matches">—</span> games (gameweeks 1–<span data-t="sol_last_gw">—</span>). Best in each row in bold.</p>
     <div class="pr-scroll">
       <table class="pr-table pr-cmp">
         <thead><tr><th></th><th class="pr-r">James</th><th class="pr-r">Sutton</th><th class="pr-r">Solio</th></tr></thead>
@@ -225,6 +248,53 @@ body {
       </table>
     </div>
   </section>
+
+  <section class="pr-card" id="captains">
+    <h2>Captaincy picks</h2>
+    <p class="pr-note">James ranks 10 captaincy picks each week, best first. How each did: blanked (4 points or fewer), returned (5 to 9) or hauled (10 or more).</p>
+    <div class="pr-tabs" role="tablist" aria-label="Captaincy gameweek" id="cap-tabs"></div>
+    <div id="cap-stats">
+      <div class="pr-cap-grid">
+        <div class="pr-cap"><span class="pr-num"><span data-c="h_pct">—</span>%</span><span class="pr-label"><span class="pr-swatch pr-cap-h"></span>Hauled</span><span class="pr-sub"><span data-c="h">—</span> of <span data-c="n">—</span> picks</span></div>
+        <div class="pr-cap"><span class="pr-num"><span data-c="r_pct">—</span>%</span><span class="pr-label"><span class="pr-swatch pr-cap-r"></span>Returned</span><span class="pr-sub"><span data-c="r">—</span> of <span data-c="n">—</span> picks</span></div>
+        <div class="pr-cap"><span class="pr-num"><span data-c="b_pct">—</span>%</span><span class="pr-label"><span class="pr-swatch pr-cap-b"></span>Blanked</span><span class="pr-sub"><span data-c="b">—</span> of <span data-c="n">—</span> picks</span></div>
+      </div>
+      <div class="pr-cap-bar" id="cap-bar" aria-hidden="true"></div>
+    </div>
+    <p class="pr-note pr-cap-top" id="cap-top"></p>
+    <div id="cap-bands-wrap">
+      <h3 class="pr-h3">By where James ranked them</h3>
+      <div class="pr-scroll">
+        <table class="pr-table">
+          <thead><tr><th>Pick</th><th class="pr-r">Hauled</th><th class="pr-r">Returned</th><th class="pr-r">Blanked</th><th class="pr-r">Returned or better</th></tr></thead>
+          <tbody id="cap-bands"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pr-scroll" id="cap-list-wrap">
+      <table class="pr-table">
+        <thead><tr><th>Pick</th><th>Player</th><th>Outcome</th></tr></thead>
+        <tbody id="cap-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pr-card" id="haul-blank">
+    <h2>1 Haul &amp; 1 Blank</h2>
+    <p class="pr-note">Each week James names one player he thinks will haul (10 points or more) and one he thinks will blank (4 or fewer).</p>
+    <div class="pr-cap-grid pr-hb-grid">
+      <div class="pr-cap"><span class="pr-num"><span data-hb="haul_pct">—</span>%</span><span class="pr-label">Haul calls that hauled</span><span class="pr-sub"><span data-hb="haul_ok">—</span> of <span data-hb="n">—</span> weeks</span></div>
+      <div class="pr-cap"><span class="pr-num"><span data-hb="blank_pct">—</span>%</span><span class="pr-label">Blank calls that blanked</span><span class="pr-sub"><span data-hb="blank_ok">—</span> of <span data-hb="n">—</span> weeks</span></div>
+    </div>
+    <p class="pr-note pr-cap-top">His haul pick at least returned (5 points or more) in <span data-hb="haul_ret">—</span> of <span data-hb="n">—</span> weeks. No picks in GW1.</p>
+    <div class="pr-scroll">
+      <table class="pr-table pr-hb">
+        <thead><tr><th>GW</th><th>Haul call</th><th>Blank call</th></tr></thead>
+        <tbody id="hb-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
 
   <details class="pr-foot">
     <summary>How it’s counted</summary>
@@ -337,6 +407,189 @@ const MATCHES = [
   [10, "IPS", "BOU", 1, 2, 1, 2],
   [10, "SUN", "CHE", 0, 2, 1, 0],
   [10, "MUN", "AVL", 2, 2, 4, 4],
+  [11, "MCI", "FUL", 2, 1, 1, 1],
+  [11, "AVL", "SUN", 2, 0, 0, 0],
+  [11, "BOU", "NFO", 2, 0, 2, 0],
+  [11, "CHE", "LEE", 1, 1, 1, 4],
+  [11, "COV", "CRY", 0, 1, 3, 2],
+  [11, "TOT", "IPS", 2, 1, 2, 0],
+  [11, "NEW", "ARS", 0, 2, 2, 2],
+  [11, "HUL", "BHA", 0, 2, 2, 0],
+  [11, "LIV", "MUN", 3, 1, 4, 0],
+  [11, "BRE", "EVE", 1, 1, 4, 0],
+  [12, "NFO", "CHE", 2, 1, 3, 2],
+  [12, "LEE", "COV", 2, 0, 3, 0],
+  [12, "MUN", "BRE", 2, 2, 0, 4],
+  [12, "IPS", "AVL", 1, 2, 2, 2],
+  [12, "EVE", "LIV", 0, 1, 1, 1],
+  [12, "BHA", "NEW", 2, 0, 0, 1],
+  [12, "CRY", "HUL", 1, 2, 2, 3],
+  [12, "FUL", "BOU", 1, 1, 1, 2],
+  [12, "SUN", "TOT", 0, 1, 0, 2],
+  [12, "ARS", "MCI", 3, 1, 2, 2],
+  [13, "COV", "IPS", 2, 2, 2, 0],
+  [13, "CHE", "CRY", 3, 1, 2, 1],
+  [13, "HUL", "NFO", 1, 0, 1, 1],
+  [13, "LIV", "SUN", 3, 0, 2, 1],
+  [13, "MCI", "LEE", 2, 1, 2, 0],
+  [13, "AVL", "EVE", 2, 1, 2, 1],
+  [13, "BOU", "BHA", 2, 1, 0, 0],
+  [13, "BRE", "ARS", 1, 1, 1, 1],
+  [13, "NEW", "MUN", 3, 2, 2, 1],
+  [13, "TOT", "FUL", 1, 1, 1, 1],
+];
+
+// James' top 10 captaincy picks: [gameweek, rank, player, team, outcome, FPL points if known]
+// Outcome: "H" hauled (10+), "R" returned (5-9), "B" blanked (4 or fewer), null = not added yet
+// Rank is the order James gave them: 1 is his first choice
+const CAPTAINS = [
+  [1, 1, "Erling Haaland", "MCI", null, null],
+  [1, 2, "Bruno Fernandes", "MUN", null, null],
+  [1, 3, "Kai Havertz", "ARS", null, null],
+  [1, 4, "Christos Tzolis", "ARS", null, null],
+  [1, 5, "João Pedro", "CHE", null, null],
+  [1, 6, "Alexander Isak", "LIV", null, null],
+  [1, 7, "Antoine Semenyo", "MCI", null, null],
+  [1, 8, "Gabriel", "ARS", null, null],
+  [1, 9, "Igor Thiago", "BRE", null, null],
+  [1, 10, "Bryan Mbeumo", "MUN", null, null],
+  [2, 1, "Bruno Fernandes", "MUN", null, null],
+  [2, 2, "Erling Haaland", "MCI", null, null],
+  [2, 3, "João Pedro", "CHE", null, null],
+  [2, 4, "Bryan Mbeumo", "MUN", null, null],
+  [2, 5, "Matheus Cunha", "MUN", null, null],
+  [2, 6, "Cole Palmer", "CHE", null, null],
+  [2, 7, "Alexander Isak", "LIV", null, null],
+  [2, 8, "Kai Havertz", "ARS", null, null],
+  [2, 9, "Bukayo Saka", "ARS", null, null],
+  [2, 10, "Gabriel", "ARS", null, null],
+  [3, 1, "Erling Haaland", "MCI", "R", 9],
+  [3, 2, "Rayan Cherki", "MCI", "B", null],
+  [3, 3, "Antoine Semenyo", "MCI", "R", 6],
+  [3, 4, "Phil Foden", "MCI", "B", null],
+  [3, 5, "Alexander Isak", "LIV", "H", 13],
+  [3, 6, "Bruno Fernandes", "MUN", "B", null],
+  [3, 7, "Igor Thiago", "BRE", "B", null],
+  [3, 8, "Nico O'Reilly", "MCI", "R", 6],
+  [3, 9, "Bukayo Saka", "ARS", "B", null],
+  [3, 10, "Kevin Schade", "BRE", "B", null],
+  [4, 1, "João Pedro", "CHE", "H", 12],
+  [4, 2, "Cole Palmer", "CHE", "R", 5],
+  [4, 3, "Alexander Isak", "LIV", "B", null],
+  [4, 4, "Morgan Rogers", "CHE", "R", 8],
+  [4, 5, "Bruno Fernandes", "MUN", "B", null],
+  [4, 6, "Erling Haaland", "MCI", "R", 9],
+  [4, 7, "Dominik Szoboszlai", "LIV", "B", null],
+  [4, 8, "Florian Wirtz", "LIV", "B", null],
+  [4, 9, "Bukayo Saka", "ARS", "R", 8],
+  [4, 10, "Martin Ødegaard", "ARS", "B", null],
+  [5, 1, "Erling Haaland", "MCI", "R", 6],
+  [5, 2, "Bruno Fernandes", "MUN", "B", null],
+  [5, 3, "Rayan Cherki", "MCI", "R", 8],
+  [5, 4, "Cole Palmer", "CHE", "B", null],
+  [5, 5, "Morgan Gibbs-White", "NFO", "B", null],
+  [5, 6, "Dominic Calvert-Lewin", "LEE", "B", null],
+  [5, 7, "Alexander Isak", "LIV", "R", 8],
+  [5, 8, "Enzo Fernández", "MCI", "R", 7],
+  [5, 9, "Bryan Mbeumo", "MUN", "B", null],
+  [5, 10, "Bukayo Saka", "ARS", "B", null],
+  [6, 1, "Bruno Fernandes", "MUN", "B", null],
+  [6, 2, "Erling Haaland", "MCI", "R", 6],
+  [6, 3, "Bukayo Saka", "ARS", "B", 2],
+  [6, 4, "Cole Palmer", "CHE", "R", 8],
+  [6, 5, "Morgan Rogers", "CHE", "R", 9],
+  [6, 6, "Viktor Gyökeres", "ARS", "B", 1],
+  [6, 7, "Bryan Mbeumo", "MUN", "R", 8],
+  [6, 8, "Yoane Wissa", "NEW", "B", null],
+  [6, 9, "Morgan Gibbs-White", "NFO", "B", null],
+  [6, 10, "Riccardo Calafiori", "ARS", "R", 9],
+  [7, 1, "Erling Haaland", "MCI", "H", 13],
+  [7, 2, "João Pedro", "CHE", "B", null],
+  [7, 3, "Cole Palmer", "CHE", "B", null],
+  [7, 4, "Rayan Cherki", "MCI", "B", null],
+  [7, 5, "Morgan Rogers", "CHE", "B", null],
+  [7, 6, "Bukayo Saka", "ARS", "B", null],
+  [7, 7, "Pascal Gross", "BHA", "R", null],
+  [7, 8, "Charalampos Kostoulas", "BHA", "H", 12],
+  [7, 9, "Nicolas Jackson", "AVL", "B", null],
+  [7, 10, "Dominic Calvert-Lewin", "LEE", "R", 9],
+  [8, 1, "Erling Haaland", "MCI", "R", 8],
+  [8, 2, "João Pedro", "CHE", "B", null],
+  [8, 3, "Cole Palmer", "CHE", "B", null],
+  [8, 4, "Morgan Rogers", "CHE", "B", null],
+  [8, 5, "Igor Thiago", "BRE", "R", 5],
+  [8, 6, "Morgan Gibbs-White", "NFO", "B", null],
+  [8, 7, "Kevin Schade", "BRE", "B", null],
+  [8, 8, "Alexander Isak", "LIV", "R", 9],
+  [8, 9, "Bryan Mbeumo", "MUN", "B", null],
+  [8, 10, "Rayan Cherki", "MCI", "B", null],
+  [9, 1, "Erling Haaland", "MCI", null, null],
+  [9, 2, "Cole Palmer", "CHE", null, null],
+  [9, 3, "Nicolas Jackson", "AVL", null, null],
+  [9, 4, "Morgan Rogers", "CHE", null, null],
+  [9, 5, "Evanilson", "BOU", null, null],
+  [9, 6, "Marcus Tavernier", "BOU", null, null],
+  [9, 7, "Johan Manzambi", "AVL", null, null],
+  [9, 8, "Bryan Mbeumo", "MUN", null, null],
+  [9, 9, "Alexander Isak", "LIV", null, null],
+  [9, 10, "Jérémy Doku", "MCI", null, null],
+  [10, 1, "Erling Haaland", "MCI", "B", null],
+  [10, 2, "Alexander Isak", "LIV", "R", 8],
+  [10, 3, "Cole Palmer", "CHE", "B", 4],
+  [10, 4, "Morgan Rogers", "CHE", "B", 2],
+  [10, 5, "Kai Havertz", "ARS", "B", null],
+  [10, 6, "Thierno Barry", "EVE", "H", 16],
+  [10, 7, "Riccardo Calafiori", "ARS", "R", 6],
+  [10, 8, "Gabriel", "ARS", "R", 8],
+  [10, 9, "Evanilson", "BOU", "R", 9],
+  [10, 10, "Nicolas Jackson", "AVL", "H", 11],
+  [11, 1, "Erling Haaland", "MCI", "B", 2],
+  [11, 2, "Alexander Isak", "LIV", "B", null],
+  [11, 3, "Nicolas Jackson", "AVL", "B", 2],
+  [11, 4, "Bradley Barcola", "LIV", "R", null],
+  [11, 5, "Florian Wirtz", "LIV", "H", 14],
+  [11, 6, "Evanilson", "BOU", "R", null],
+  [11, 7, "Pascal Gross", "BHA", "B", 4],
+  [11, 8, "Maxim De Cuyper", "BHA", "B", 1],
+  [11, 9, "Gabriel", "ARS", "B", 1],
+  [11, 10, "Morgan Rogers", "CHE", "R", 5],
+  [12, 1, "Dominic Calvert-Lewin", "LEE", "R", null],
+  [12, 2, "Nicolas Jackson", "AVL", "B", null],
+  [12, 3, "Alexander Isak", "LIV", "B", null],
+  [12, 4, "Bruno Fernandes", "MUN", "B", null],
+  [12, 5, "Noah Okafor", "LEE", "B", null],
+  [12, 6, "Erling Haaland", "MCI", "R", 9],
+  [12, 7, "Florian Wirtz", "LIV", "R", null],
+  [12, 8, "Kai Havertz", "ARS", "R", 8],
+  [12, 9, "Pascal Gross", "BHA", "B", null],
+  [12, 10, "Tarik Muharemović", "LEE", "R", null],
+  [13, 1, "Erling Haaland", "MCI", "R", 8],
+  [13, 2, "Nicolas Jackson", "AVL", "B", null],
+  [13, 3, "Cole Palmer", "CHE", "B", null],
+  [13, 4, "Morgan Rogers", "CHE", "B", null],
+  [13, 5, "Florian Wirtz", "LIV", "H", 10],
+  [13, 6, "Evanilson", "BOU", "B", null],
+  [13, 7, "Marcus Tavernier", "BOU", "B", null],
+  [13, 8, "Emmanuel Emegha", "CHE", "B", null],
+  [13, 9, "William Osula", "NEW", "B", null],
+  [13, 10, "Harvey Barnes", "NEW", "H", 15],
+];
+
+// 1 Haul & 1 Blank: [gameweek, haul call, team, outcome, points, blank call, team, outcome, points]
+// Outcome: "H" hauled (10+), "R" returned (5-9), "B" blanked (4 or fewer); points null if not known exactly
+const HAUL_BLANK = [
+  [2, "Christos Tzolis", "ARS", "B", 0, "Iliman Ndiaye", "EVE", "B", null],
+  [3, "Igor Thiago", "BRE", "B", null, "Yoane Wissa", "NEW", "B", null],
+  [4, "João Pedro", "CHE", "H", 12, "Bukayo Saka", "ARS", "R", 8],
+  [5, "Thierno Barry", "EVE", "R", 6, "Erling Haaland", "MCI", "R", 6],
+  [6, "Cole Palmer", "CHE", "R", 8, "Kevin Schade", "BRE", "B", null],
+  [7, "Igor Thiago", "BRE", "B", 4, "Bryan Mbeumo", "MUN", "R", 8],
+  [8, "Alexander Isak", "LIV", "R", 9, "Bryan Mbeumo", "MUN", "B", null],
+  [9, "Jérémy Doku", "MCI", "B", null, "Nicolas Jackson", "AVL", "R", null],
+  [10, "Riccardo Calafiori", "ARS", "R", 6, "Mateo De Cuyper", "BHA", "R", 6],
+  [11, "Rayan Cherki", "MCI", "B", 1, "Cole Palmer", "CHE", "B", 2],
+  [12, "Liam Delap", "NFO", "R", null, "Erling Haaland", "MCI", "R", 9],
+  [13, "Eli Junior Kroupi", "BOU", "B", null, "Morgan Gibbs-White", "NFO", "R", 8],
 ];
 
 // Chris Sutton (BBC): [gameweek, home, away, home goals, away goals]
@@ -361,6 +614,12 @@ const SUTTON = [
   [9, "MCI", "BHA", 3, 1], [9, "TOT", "CRY", 2, 0], [9, "AVL", "FUL", 3, 1], [9, "LIV", "ARS", 0, 1], [9, "NEW", "EVE", 1, 2],
   [10, "EVE", "COV", 2, 0], [10, "LEE", "TOT", 1, 1], [10, "ARS", "HUL", 2, 0], [10, "FUL", "NEW", 2, 1], [10, "NFO", "MCI", 1, 2],
   [10, "BHA", "BRE", 2, 1], [10, "CRY", "LIV", 0, 2], [10, "IPS", "BOU", 1, 1], [10, "SUN", "CHE", 1, 2], [10, "MUN", "AVL", 1, 3],
+  [11, "MCI", "FUL", 2, 0], [11, "AVL", "SUN", 2, 1], [11, "BOU", "NFO", 2, 1], [11, "CHE", "LEE", 1, 1], [11, "COV", "CRY", 2, 2],
+  [11, "TOT", "IPS", 2, 0], [11, "NEW", "ARS", 0, 2], [11, "HUL", "BHA", 0, 3], [11, "LIV", "MUN", 4, 0], [11, "BRE", "EVE", 1, 1],
+  [12, "NFO", "CHE", 2, 1], [12, "LEE", "COV", 2, 0], [12, "MUN", "BRE", 1, 2], [12, "IPS", "AVL", 2, 2], [12, "EVE", "LIV", 1, 2],
+  [12, "BHA", "NEW", 3, 1], [12, "CRY", "HUL", 2, 1], [12, "FUL", "BOU", 1, 1], [12, "SUN", "TOT", 0, 0], [12, "ARS", "MCI", 1, 0],
+  [13, "COV", "IPS", 1, 2], [13, "CHE", "CRY", 2, 1], [13, "HUL", "NFO", 1, 2], [13, "LIV", "SUN", 2, 0], [13, "MCI", "LEE", 1, 1],
+  [13, "AVL", "EVE", 1, 1], [13, "BOU", "BHA", 1, 1], [13, "BRE", "ARS", 0, 1], [13, "NEW", "MUN", 2, 1], [13, "TOT", "FUL", 1, 1],
 ];
 
 // Solio Analytics projected goals: [gameweek, home, away, home projected, away projected]
@@ -385,6 +644,12 @@ const SOLIO = [
   [9, "BOU", "LEE", 1.55, 1.14], [9, "COV", "SUN", 1.17, 1.38], [9, "MCI", "BHA", 2.13, 1.25], [9, "AVL", "FUL", 1.66, 1.18], [9, "NEW", "EVE", 1.55, 1.37],
   [10, "EVE", "COV", 1.84, 0.95], [10, "ARS", "HUL", 2.67, 0.53], [10, "NFO", "MCI", 1.11, 1.87], [10, "CRY", "LIV", 1.05, 2.10], [10, "SUN", "CHE", 1.15, 1.68],
   [10, "LEE", "TOT", 1.27, 1.33], [10, "FUL", "NEW", 1.73, 1.24], [10, "BHA", "BRE", 1.88, 1.25], [10, "IPS", "BOU", 1.15, 1.73], [10, "MUN", "AVL", 1.72, 1.41],
+  [11, "MCI", "FUL", 2.49, 0.99], [11, "AVL", "SUN", 1.81, 1.04], [11, "COV", "CRY", 1.49, 1.39], [11, "NEW", "ARS", 0.93, 1.97], [11, "LIV", "MUN", 2.08, 1.23],
+  [11, "BOU", "NFO", 1.58, 0.99], [11, "CHE", "LEE", 1.57, 1.11], [11, "TOT", "IPS", 2.11, 0.98], [11, "HUL", "BHA", 0.88, 2.02], [11, "BRE", "EVE", 1.56, 1.20],
+  [12, "NFO", "CHE", 1.45, 1.26], [12, "MUN", "BRE", 1.71, 1.44], [12, "EVE", "LIV", 1.11, 1.87], [12, "CRY", "HUL", 1.69, 1.13], [12, "SUN", "TOT", 1.03, 1.54],
+  [12, "LEE", "COV", 2.03, 0.88], [12, "IPS", "AVL", 1.32, 1.78], [12, "BHA", "NEW", 2.12, 1.09], [12, "FUL", "BOU", 1.34, 1.45], [12, "ARS", "MCI", 1.67, 1.15],
+  [13, "COV", "IPS", 1.51, 1.39], [13, "HUL", "NFO", 1.06, 1.58], [13, "MCI", "LEE", 1.94, 1.08], [13, "AVL", "EVE", 1.71, 1.15], [13, "NEW", "MUN", 1.77, 1.60],
+  [13, "CHE", "CRY", 2.16, 1.14], [13, "LIV", "SUN", 2.39, 0.74], [13, "BOU", "BHA", 1.68, 1.32], [13, "BRE", "ARS", 1.11, 1.65], [13, "TOT", "FUL", 1.74, 0.99],
 ];
 // ────────────────────────────────────────────────────────────────────────
 
@@ -487,15 +752,16 @@ const SOLIO = [
     leagueBody.append(tr);
   });
 
-  // James vs Sutton vs Solio, over the games all three predicted
+  // James vs Sutton (games both predicted) and Solio (games it covers)
   (() => {
     const key = (g, a, b) => g + '-' + a + '-' + b;
     const sut = new Map(SUTTON.map(([g, a, b, x, y]) => [key(g, a, b), [x, y]]));
     const sol = new Map(SOLIO.map(([g, a, b, x, y]) => [key(g, a, b), [Math.floor(x), Math.floor(y)]]));
-    const games = scored.filter((r) => sut.has(key(r.gw, r.home, r.away)) && sol.has(key(r.gw, r.home, r.away)));
-    const judge = (pick) => {
-      const s = { n: games.length, res: 0, sc: 0, dec: 0, rev: 0, cs: 0, csR: 0, g2: 0, g2R: 0 };
-      for (const r of games) {
+    const games = scored.filter((r) => sut.has(key(r.gw, r.home, r.away)));
+    const solGames = scored.filter((r) => sol.has(key(r.gw, r.home, r.away)));
+    const judge = (pick, list = games) => {
+      const s = { n: list.length, res: 0, sc: 0, dec: 0, rev: 0, cs: 0, csR: 0, g2: 0, g2R: 0 };
+      for (const r of list) {
         const [ph, pa] = pick(r);
         if (sign(ph - pa) === sign(r.ah - r.aa)) s.res++;
         if (ph === r.ah && pa === r.aa) s.sc++;
@@ -510,11 +776,13 @@ const SOLIO = [
     const who = [
       judge((r) => [r.ph, r.pa]),
       judge((r) => sut.get(key(r.gw, r.home, r.away))),
-      judge((r) => sol.get(key(r.gw, r.home, r.away))),
+      judge((r) => sol.get(key(r.gw, r.home, r.away)), solGames),
     ];
     T.cmp_matches = games.length;
     T.cmp_last_gw = games.length ? Math.max(...games.map((r) => r.gw)) : '—';
-    document.querySelectorAll('[data-t="cmp_matches"], [data-t="cmp_last_gw"]').forEach((el) => { el.textContent = String(T[el.dataset.t]); });
+    T.sol_last_gw = solGames.length ? Math.max(...solGames.map((r) => r.gw)) : '—';
+    T.sol_matches = solGames.length;
+    document.querySelectorAll('[data-t="cmp_matches"], [data-t="cmp_last_gw"], [data-t="sol_last_gw"], [data-t="sol_matches"]').forEach((el) => { el.textContent = String(T[el.dataset.t]); });
     const rows = [
       ['Result right', (s) => [s.res, s.n], false],
       ['Score right', (s) => [s.sc, s.n], false],
@@ -535,6 +803,149 @@ const SOLIO = [
         const n = document.createElement('span'); n.className = 'pr-n'; n.textContent = v.a + ' of ' + v.b;
         td.append(n); tr.append(td);
       }
+      body.append(tr);
+    }
+  })();
+
+  // Captaincy picks, with a tab for each gameweek, in James' order
+  (() => {
+    const label = { H: 'Hauled', R: 'Returned', B: 'Blanked' };
+    const ord = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)] || 'th');
+    const gws = [...new Set(CAPTAINS.map((c) => c[0]))].sort((a, b) => a - b);
+    const done = CAPTAINS.filter((c) => c[4]);
+    const doneGws = [...new Set(done.map((c) => c[0]))].sort((a, b) => a - b);
+    const $ = (id) => document.getElementById(id);
+    const capTabs = $('cap-tabs');
+    const opts = [...gws.map((g) => [String(g), 'GW' + g, 'Gameweek ' + g]), ['all', 'All', 'All gameweeks']];
+    let capPick = 'all';
+    const count = (o, l) => l.filter((c) => c[4] === o).length;
+    const draw = () => {
+      const all = capPick === 'all';
+      const picks = CAPTAINS.filter((c) => all || String(c[0]) === capPick).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const scored = picks.filter((c) => c[4]);
+      const n = scored.length;
+      $('cap-stats').hidden = n === 0;
+      const C = { n, h: count('H', scored), r: count('R', scored), b: count('B', scored) };
+      C.h_pct = pct(C.h, n); C.r_pct = pct(C.r, n); C.b_pct = pct(C.b, n);
+      document.querySelectorAll('#captains [data-c]').forEach((el) => { el.textContent = String(C[el.dataset.c]); });
+      const bar = $('cap-bar'); bar.replaceChildren();
+      [['H', 'pr-cap-h'], ['R', 'pr-cap-r'], ['B', 'pr-cap-b']].forEach(([o, cls]) => {
+        const s = document.createElement('span'); s.className = cls; s.style.width = (n ? count(o, scored) / n * 100 : 0) + '%'; bar.append(s);
+      });
+      const top = $('cap-top');
+      if (all) {
+        top.textContent = `Gameweeks with results: ${doneGws.join(', ')}. The rest are listed with their picks and fill in once results are added.`;
+      } else if (!n) {
+        top.textContent = 'Results for this gameweek haven’t been added yet. James’ picks are below in his order.';
+      } else {
+        const first = picks.find((c) => c[1] === 1);
+        const best = Math.max(...scored.map((c) => ({ H: 3, R: 2, B: 1 })[c[4]]));
+        const bestRanks = scored.filter((c) => ({ H: 3, R: 2, B: 1 })[c[4]] === best).map((c) => c[1]);
+        top.textContent = `His 1st choice, ${first[2]}, ${label[first[4]].toLowerCase()}${first[5] != null ? ' (' + first[5] + ' pts)' : ''}. ` +
+          (bestRanks[0] === 1 ? 'That was as good as anything on his list.' : `His best result came from his ${ord(bestRanks[0])} pick.`);
+      }
+      // rank bands (All only)
+      $('cap-bands-wrap').hidden = !all;
+      if (all) {
+        const bands = [['1st choice', 1, 1], ['2nd–3rd', 2, 3], ['4th–6th', 4, 6], ['7th–10th', 7, 10]];
+        const tb = $('cap-bands'); tb.replaceChildren();
+        for (const [name, lo, hi] of bands) {
+          const l = done.filter((c) => c[1] >= lo && c[1] <= hi);
+          const tr = document.createElement('tr');
+          cell(tr, name);
+          for (const o of ['H', 'R', 'B']) cell(tr, count(o, l), 'pr-r');
+          cell(tr, pct(count('H', l) + count('R', l), l.length) + '%', 'pr-r pr-pts');
+          tb.append(tr);
+        }
+      }
+      // list (single week only)
+      $('cap-list-wrap').hidden = all;
+      const body = $('cap-rows'); body.replaceChildren();
+      if (!all) for (const [, rank, name, team, o, p] of picks) {
+        const tr = document.createElement('tr');
+        if (rank === 1) tr.className = 'pr-cap-first';
+        cell(tr, ord(rank)); cell(tr, name + ' (' + team + ')');
+        cell(tr, o ? label[o] + (p != null ? ' · ' + p + ' pts' : '') : 'Not added yet', o ? 'pr-out-' + o : 'pr-out-B');
+        body.append(tr);
+      }
+    };
+    const choose = (v, focus) => {
+      capPick = v;
+      capTabs.querySelectorAll('.pr-tab').forEach((b) => {
+        const on = b.dataset.v === v;
+        b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
+      });
+      draw();
+    };
+    opts.forEach(([v, text, full], i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pr-tab'; b.textContent = text; b.dataset.v = v;
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-label', full);
+      b.addEventListener('click', () => choose(v));
+      b.addEventListener('keydown', (ev) => {
+        const j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? opts.length - 1 : null;
+        if (j === null) return;
+        ev.preventDefault();
+        choose(opts[(j + opts.length) % opts.length][0], true);
+      });
+      capTabs.append(b);
+    });
+    choose('all');
+  })();
+
+  // Anchor links on every tile and card
+  document.querySelectorAll('.pr-tile[id], .pr-card[id]').forEach((el) => {
+    const heading = el.querySelector('h2, .pr-label');
+    const a = document.createElement('a');
+    a.className = 'pr-anchor'; a.href = '#' + el.id; a.textContent = '#';
+    a.setAttribute('aria-label', 'Link to ' + (heading ? heading.textContent.trim() : el.id));
+    a.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      history.replaceState(null, '', '#' + el.id);
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const url = location.href;
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => {
+        a.classList.add('pr-copied'); setTimeout(() => a.classList.remove('pr-copied'), 1500);
+      }).catch(() => {});
+    });
+    el.append(a);
+  });
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView({ block: 'start' }), 50); }
+
+  // 1 Haul & 1 Blank
+  (() => {
+    const label = { H: 'hauled', R: 'returned', B: 'blanked' };
+    const n = HAUL_BLANK.length;
+    const HB = {
+      n,
+      haul_ok: HAUL_BLANK.filter((r) => r[3] === 'H').length,
+      blank_ok: HAUL_BLANK.filter((r) => r[7] === 'B').length,
+      haul_ret: HAUL_BLANK.filter((r) => r[3] !== 'B').length,
+    };
+    HB.haul_pct = pct(HB.haul_ok, n); HB.blank_pct = pct(HB.blank_ok, n);
+    document.querySelectorAll('#haul-blank [data-hb]').forEach((el) => { el.textContent = String(HB[el.dataset.hb]); });
+    const body = document.getElementById('hb-rows');
+    const opp = (g, team) => {
+      const m = MATCHES.find((x) => x[0] === g && (x[1] === team || x[2] === team));
+      if (!m) return '';
+      return m[1] === team ? ' v ' + m[2] + ' (H)' : ' v ' + m[1] + ' (A)';
+    };
+    const pick = (tr, name, team, o, p, good, g) => {
+      const td = document.createElement('td');
+      td.append(name + ' (' + team + ')');
+      const f = document.createElement('span'); f.className = 'pr-hb-opp'; f.textContent = opp(g, team).trim();
+      td.append(f);
+      const r = document.createElement('span');
+      r.className = 'pr-hb-res ' + (o === good ? 'pr-ok' : 'pr-miss');
+      r.textContent = (o === good ? '✓ ' : '✗ ') + label[o] + (p != null ? ', ' + p + ' pts' : '');
+      td.append(r); tr.append(td);
+    };
+    for (const [g, hn, ht, ho, hp, bn, bt, bo, bp] of [...HAUL_BLANK].sort((a, b) => b[0] - a[0])) {
+      const tr = document.createElement('tr');
+      cell(tr, g);
+      pick(tr, hn, ht, ho, hp, 'H', g);
+      pick(tr, bn, bt, bo, bp, 'B', g);
       body.append(tr);
     }
   })();
