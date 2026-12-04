@@ -611,7 +611,7 @@ const HAUL_BLANK = [
 ];
 
 // Free Hit drafts: [gameweek, James, David]
-// pts = official FPL points (starting 11, captain doubled, bench auto-subs); xpts = the draft's own projection
+// pts = official FPL points (starting 11, captain doubled, bench auto-subs)
 const FREE_HIT = [
   [2, { pts: 102, xpts: 55.8, cap: "B. Fernandes", capPts: 23, subs: "" }, { pts: 114, xpts: 57.4, cap: "B. Fernandes", capPts: 23, subs: "" }],
   [3, { pts: 55, xpts: 62.3, cap: "Haaland", capPts: 9, subs: "O'Reilly → Egan" }, { pts: 58, xpts: 60.5, cap: "Haaland", capPts: 9, subs: "O'Reilly → Williams" }],
@@ -1008,7 +1008,7 @@ const SOLIO = [
       p.textContent = x.pts + ' pts' + (win ? ' ✓' : '');
       td.append(p);
       const c = document.createElement('span'); c.className = 'pr-hb-opp';
-      c.textContent = 'C: ' + x.cap + ' (' + x.capPts + ')' + (x.xpts != null ? ' · xPts ' + x.xpts : '');
+      c.textContent = 'C: ' + x.cap + ' (' + x.capPts + ')';
       td.append(c);
       if (x.subs) { const s = document.createElement('span'); s.className = 'pr-hb-opp'; s.textContent = 'Auto-sub: ' + x.subs; td.append(s); }
       tr.append(td);
