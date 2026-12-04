@@ -295,6 +295,24 @@ body {
     </div>
   </section>
 
+  <section class="pr-card" id="free-hit">
+    <h2>Free Hit drafts: James v David</h2>
+    <p class="pr-note">Each week James and David draft a Free Hit team on the stream. These are the points those teams would have scored, using official FPL points: the starting 11, the captain doubled, and auto-subs from the bench in order for any starter who didn’t play.</p>
+    <div class="pr-cap-grid">
+      <div class="pr-cap"><span class="pr-num" data-fh="j_total">—</span><span class="pr-label">James’ points</span><span class="pr-sub"><span data-fh="j_wins">—</span> weeks won</span></div>
+      <div class="pr-cap"><span class="pr-num" data-fh="d_total">—</span><span class="pr-label">David’s points</span><span class="pr-sub"><span data-fh="d_wins">—</span> weeks won</span></div>
+      <div class="pr-cap"><span class="pr-num" data-fh="draws">—</span><span class="pr-label">Level</span><span class="pr-sub">weeks tied</span></div>
+    </div>
+    <p class="pr-note pr-cap-top" id="fh-lead"></p>
+    <div class="pr-scroll">
+      <table class="pr-table pr-hb">
+        <thead><tr><th>GW</th><th>James</th><th>David</th></tr></thead>
+        <tbody id="fh-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+
 
   <details class="pr-foot">
     <summary>How it’s counted</summary>
@@ -590,6 +608,22 @@ const HAUL_BLANK = [
   [11, "Rayan Cherki", "MCI", "B", 1, "Cole Palmer", "CHE", "B", 2],
   [12, "Liam Delap", "NFO", "R", null, "Erling Haaland", "MCI", "R", 9],
   [13, "Eli Junior Kroupi", "BOU", "B", null, "Morgan Gibbs-White", "NFO", "R", 8],
+];
+
+// Free Hit drafts: [gameweek, James, David]
+// pts = official FPL points (starting 11, captain doubled, bench auto-subs); xpts = the draft's own projection
+const FREE_HIT = [
+  [2, { pts: 102, xpts: 55.8, cap: "B. Fernandes", capPts: 23, subs: "" }, { pts: 114, xpts: 57.4, cap: "B. Fernandes", capPts: 23, subs: "" }],
+  [3, { pts: 55, xpts: 62.3, cap: "Haaland", capPts: 9, subs: "O'Reilly → Egan" }, { pts: 58, xpts: 60.5, cap: "Haaland", capPts: 9, subs: "O'Reilly → Williams" }],
+  [4, { pts: 89, xpts: 61.9, cap: "Jo\u00e3o Pedro", capPts: 12, subs: "" }, { pts: 73, xpts: 64.0, cap: "Palmer", capPts: 5, subs: "Henderson → Trafford" }],
+  [5, { pts: 57, xpts: 64.3, cap: "Haaland", capPts: 6, subs: "" }, { pts: 47, xpts: 62.5, cap: "Haaland", capPts: 6, subs: "" }],
+  [6, { pts: 53, xpts: 62.1, cap: "B. Fernandes", capPts: 1, subs: "" }, { pts: 32, xpts: null, cap: "B. Fernandes", capPts: 1, subs: "" }],
+  [7, { pts: 80, xpts: 62.4, cap: "Haaland", capPts: 13, subs: "Cherki → Tavernier; Sávio → Konsa" }, { pts: 64, xpts: 64.6, cap: "Haaland", capPts: 13, subs: "" }],
+  [8, { pts: 52, xpts: 57.1, cap: "Haaland", capPts: 8, subs: "João Pedro → Schade" }, { pts: 52, xpts: 61.1, cap: "Haaland", capPts: 8, subs: "João Pedro → Rudoni" }],
+  [10, { pts: 71, xpts: 57.5, cap: "Isak", capPts: 8, subs: "" }, { pts: 73, xpts: 62.5, cap: "Haaland", capPts: 2, subs: "" }],
+  [11, { pts: 36, xpts: 59.5, cap: "Haaland", capPts: 2, subs: "" }, { pts: 58, xpts: null, cap: "Haaland", capPts: 2, subs: "" }],
+  [12, { pts: 50, xpts: 59.7, cap: "B. Fernandes", capPts: 4, subs: "" }, { pts: 64, xpts: null, cap: "Calvert-Lewin", capPts: 7, subs: "" }],
+  [13, { pts: 58, xpts: 61.4, cap: "Haaland", capPts: 8, subs: "" }, { pts: 45, xpts: null, cap: "Haaland", capPts: 8, subs: "Konsa → N. Williams" }],
 ];
 
 // Chris Sutton (BBC): [gameweek, home, away, home goals, away goals]
@@ -946,6 +980,44 @@ const SOLIO = [
       cell(tr, g);
       pick(tr, hn, ht, ho, hp, 'H', g);
       pick(tr, bn, bt, bo, bp, 'B', g);
+      body.append(tr);
+    }
+  })();
+
+  // Free Hit drafts: James v David
+  (() => {
+    const rows = [...FREE_HIT].sort((a, b) => b[0] - a[0]);
+    const scored = rows.filter(([, j, d]) => j.pts != null && d.pts != null);
+    const F = {
+      j_total: scored.reduce((a, [, j]) => a + j.pts, 0),
+      d_total: scored.reduce((a, [, , d]) => a + d.pts, 0),
+      j_wins: scored.filter(([, j, d]) => j.pts > d.pts).length,
+      d_wins: scored.filter(([, j, d]) => d.pts > j.pts).length,
+      draws: scored.filter(([, j, d]) => j.pts === d.pts).length,
+    };
+    document.querySelectorAll('#free-hit [data-fh]').forEach((el) => { el.textContent = String(F[el.dataset.fh]); });
+    const gap = Math.abs(F.j_total - F.d_total);
+    document.getElementById('fh-lead').textContent = F.j_total === F.d_total
+      ? `Level on points after ${scored.length} gameweeks.`
+      : `${F.j_total > F.d_total ? 'James' : 'David'} leads by ${gap} point${gap === 1 ? '' : 's'} across ${scored.length} gameweeks. No drafts in GW1 or GW9.`;
+    const body = document.getElementById('fh-rows');
+    const side = (tr, x, win) => {
+      const td = document.createElement('td');
+      const p = document.createElement('span');
+      p.className = win ? 'pr-ok' : '';
+      p.textContent = x.pts + ' pts' + (win ? ' ✓' : '');
+      td.append(p);
+      const c = document.createElement('span'); c.className = 'pr-hb-opp';
+      c.textContent = 'C: ' + x.cap + ' (' + x.capPts + ')' + (x.xpts != null ? ' · xPts ' + x.xpts : '');
+      td.append(c);
+      if (x.subs) { const s = document.createElement('span'); s.className = 'pr-hb-opp'; s.textContent = 'Auto-sub: ' + x.subs; td.append(s); }
+      tr.append(td);
+    };
+    for (const [g, j, d] of scored) {
+      const tr = document.createElement('tr');
+      cell(tr, g);
+      side(tr, j, j.pts > d.pts);
+      side(tr, d, d.pts > j.pts);
       body.append(tr);
     }
   })();
