@@ -455,32 +455,42 @@ const MATCHES = [
   [13, "BRE", "ARS", 1, 1, 1, 1],
   [13, "NEW", "MUN", 3, 2, 2, 1],
   [13, "TOT", "FUL", 1, 1, 1, 1],
+  [14, "CHE", "LIV", 1, 2, 3, 0],
+  [14, "AVL", "CRY", 2, 1, 3, 3],
+  [14, "BOU", "HUL", 2, 0, 0, 2],
+  [14, "LEE", "IPS", 2, 0, 2, 1],
+  [14, "MUN", "COV", 2, 1, 3, 1],
+  [14, "NFO", "BHA", 1, 1, 0, 0],
+  [14, "BRE", "MCI", 1, 1, 1, 1],
+  [14, "EVE", "FUL", 1, 1, 2, 2],
+  [14, "NEW", "SUN", 1, 2, 0, 1],
+  [14, "TOT", "ARS", 1, 1, 1, 1],
 ];
 
 // James' top 10 captaincy picks: [gameweek, rank, player, team, outcome, FPL points if known]
 // Outcome: "H" hauled (10+), "R" returned (5-9), "B" blanked (4 or fewer), null = not added yet
 // Rank is the order James gave them: 1 is his first choice
 const CAPTAINS = [
-  [1, 1, "Erling Haaland", "MCI", null, null],
-  [1, 2, "Bruno Fernandes", "MUN", null, null],
-  [1, 3, "Kai Havertz", "ARS", null, null],
-  [1, 4, "Christos Tzolis", "ARS", null, null],
-  [1, 5, "João Pedro", "CHE", null, null],
-  [1, 6, "Alexander Isak", "LIV", null, null],
-  [1, 7, "Antoine Semenyo", "MCI", null, null],
-  [1, 8, "Gabriel", "ARS", null, null],
-  [1, 9, "Igor Thiago", "BRE", null, null],
-  [1, 10, "Bryan Mbeumo", "MUN", null, null],
-  [2, 1, "Bruno Fernandes", "MUN", null, null],
-  [2, 2, "Erling Haaland", "MCI", null, null],
-  [2, 3, "João Pedro", "CHE", null, null],
-  [2, 4, "Bryan Mbeumo", "MUN", null, null],
-  [2, 5, "Matheus Cunha", "MUN", null, null],
-  [2, 6, "Cole Palmer", "CHE", null, null],
-  [2, 7, "Alexander Isak", "LIV", null, null],
-  [2, 8, "Kai Havertz", "ARS", null, null],
-  [2, 9, "Bukayo Saka", "ARS", null, null],
-  [2, 10, "Gabriel", "ARS", null, null],
+  [1, 1, "Erling Haaland", "MCI", "B", 2],
+  [1, 2, "Bruno Fernandes", "MUN", "B", 2],
+  [1, 3, "Kai Havertz", "ARS", "R", 6],
+  [1, 4, "Christos Tzolis", "ARS", "R", 6],
+  [1, 5, "João Pedro", "CHE", "H", 11],
+  [1, 6, "Alexander Isak", "LIV", "B", 2],
+  [1, 7, "Antoine Semenyo", "MCI", "B", 2],
+  [1, 8, "Gabriel", "ARS", "R", 5],
+  [1, 9, "Igor Thiago", "BRE", "B", 0],
+  [1, 10, "Bryan Mbeumo", "MUN", "B", 2],
+  [2, 1, "Bruno Fernandes", "MUN", "H", 23],
+  [2, 2, "Erling Haaland", "MCI", "H", 13],
+  [2, 3, "João Pedro", "CHE", "R", 9],
+  [2, 4, "Bryan Mbeumo", "MUN", "H", 11],
+  [2, 5, "Matheus Cunha", "MUN", "R", 9],
+  [2, 6, "Cole Palmer", "CHE", "R", 7],
+  [2, 7, "Alexander Isak", "LIV", "R", 8],
+  [2, 8, "Kai Havertz", "ARS", "B", 2],
+  [2, 9, "Bukayo Saka", "ARS", "H", 11],
+  [2, 10, "Gabriel", "ARS", "R", 8],
   [3, 1, "Erling Haaland", "MCI", "R", 9],
   [3, 2, "Rayan Cherki", "MCI", "B", null],
   [3, 3, "Antoine Semenyo", "MCI", "R", 6],
@@ -541,16 +551,16 @@ const CAPTAINS = [
   [8, 8, "Alexander Isak", "LIV", "R", 9],
   [8, 9, "Bryan Mbeumo", "MUN", "B", null],
   [8, 10, "Rayan Cherki", "MCI", "B", null],
-  [9, 1, "Erling Haaland", "MCI", null, null],
-  [9, 2, "Cole Palmer", "CHE", null, null],
-  [9, 3, "Nicolas Jackson", "AVL", null, null],
-  [9, 4, "Morgan Rogers", "CHE", null, null],
-  [9, 5, "Evanilson", "BOU", null, null],
-  [9, 6, "Marcus Tavernier", "BOU", null, null],
-  [9, 7, "Johan Manzambi", "AVL", null, null],
-  [9, 8, "Bryan Mbeumo", "MUN", null, null],
-  [9, 9, "Alexander Isak", "LIV", null, null],
-  [9, 10, "Jérémy Doku", "MCI", null, null],
+  [9, 1, "Erling Haaland", "MCI", "B", 2],
+  [9, 2, "Cole Palmer", "CHE", "R", 8],
+  [9, 3, "Nicolas Jackson", "AVL", "R", 9],
+  [9, 4, "Morgan Rogers", "CHE", "R", 9],
+  [9, 5, "Evanilson", "BOU", "R", 9],
+  [9, 6, "Marcus Tavernier", "BOU", "B", 3],
+  [9, 7, "Johan Manzambi", "AVL", "R", 7],
+  [9, 8, "Bryan Mbeumo", "MUN", "B", 1],
+  [9, 9, "Alexander Isak", "LIV", "B", 2],
+  [9, 10, "Jérémy Doku", "MCI", "B", 2],
   [10, 1, "Erling Haaland", "MCI", "B", null],
   [10, 2, "Alexander Isak", "LIV", "R", 8],
   [10, 3, "Cole Palmer", "CHE", "B", 4],
@@ -591,6 +601,16 @@ const CAPTAINS = [
   [13, 8, "Emmanuel Emegha", "CHE", "B", null],
   [13, 9, "William Osula", "NEW", "B", null],
   [13, 10, "Harvey Barnes", "NEW", "H", 15],
+  [14, 1, "Erling Haaland", "MCI", "R", 6],
+  [14, 2, "Dominic Calvert-Lewin", "LEE", "H", 13],
+  [14, 3, "Evanilson", "BOU", "B", 2],
+  [14, 4, "Bruno Fernandes", "MUN", "H", 16],
+  [14, 5, "Alexander Isak", "LIV", "B", 2],
+  [14, 6, "Marcus Tavernier", "BOU", "B", 2],
+  [14, 7, "Nicolas Jackson", "AVL", "B", 1],
+  [14, 8, "Florian Wirtz", "LIV", "B", 2],
+  [14, 9, "Harvey Barnes", "NEW", "B", 2],
+  [14, 10, "Justin Kluivert", "BOU", "B", 2],
 ];
 
 // 1 Haul & 1 Blank: [gameweek, haul call, team, outcome, points, blank call, team, outcome, points]
@@ -603,11 +623,12 @@ const HAUL_BLANK = [
   [6, "Cole Palmer", "CHE", "R", 8, "Kevin Schade", "BRE", "B", null],
   [7, "Igor Thiago", "BRE", "B", 4, "Bryan Mbeumo", "MUN", "R", 8],
   [8, "Alexander Isak", "LIV", "R", 9, "Bryan Mbeumo", "MUN", "B", null],
-  [9, "Jérémy Doku", "MCI", "B", null, "Nicolas Jackson", "AVL", "R", null],
+  [9, "Jérémy Doku", "MCI", "B", 2, "Nicolas Jackson", "AVL", "R", 9],
   [10, "Riccardo Calafiori", "ARS", "R", 6, "Mateo De Cuyper", "BHA", "R", 6],
   [11, "Rayan Cherki", "MCI", "B", 1, "Cole Palmer", "CHE", "B", 2],
   [12, "Liam Delap", "NFO", "R", null, "Erling Haaland", "MCI", "R", 9],
   [13, "Eli Junior Kroupi", "BOU", "B", null, "Morgan Gibbs-White", "NFO", "R", 8],
+  [14, "Bryan Mbeumo", "MUN", "B", 2, "Thierno Barry", "EVE", "R", 8],
 ];
 
 // Free Hit drafts: [gameweek, James, David]
@@ -624,6 +645,7 @@ const FREE_HIT = [
   [11, { pts: 36, xpts: 59.5, cap: "Haaland", capPts: 2, subs: "" }, { pts: 58, xpts: null, cap: "Haaland", capPts: 2, subs: "" }],
   [12, { pts: 50, xpts: 59.7, cap: "B. Fernandes", capPts: 4, subs: "" }, { pts: 64, xpts: null, cap: "Calvert-Lewin", capPts: 7, subs: "" }],
   [13, { pts: 58, xpts: 61.4, cap: "Haaland", capPts: 8, subs: "" }, { pts: 45, xpts: null, cap: "Haaland", capPts: 8, subs: "Konsa → N. Williams" }],
+  [14, { pts: 56, xpts: null, cap: "Haaland", capPts: 6, subs: "" }, { pts: 73, xpts: 66.0, cap: "B. Fernandes", capPts: 16, subs: "" }],
 ];
 
 // Chris Sutton (BBC): [gameweek, home, away, home goals, away goals]
@@ -654,6 +676,8 @@ const SUTTON = [
   [12, "BHA", "NEW", 3, 1], [12, "CRY", "HUL", 2, 1], [12, "FUL", "BOU", 1, 1], [12, "SUN", "TOT", 0, 0], [12, "ARS", "MCI", 1, 0],
   [13, "COV", "IPS", 1, 2], [13, "CHE", "CRY", 2, 1], [13, "HUL", "NFO", 1, 2], [13, "LIV", "SUN", 2, 0], [13, "MCI", "LEE", 1, 1],
   [13, "AVL", "EVE", 1, 1], [13, "BOU", "BHA", 1, 1], [13, "BRE", "ARS", 0, 1], [13, "NEW", "MUN", 2, 1], [13, "TOT", "FUL", 1, 1],
+  [14, "CHE", "LIV", 1, 3], [14, "AVL", "CRY", 2, 1], [14, "BOU", "HUL", 2, 0], [14, "LEE", "IPS", 2, 0], [14, "MUN", "COV", 2, 2],
+  [14, "NFO", "BHA", 1, 1], [14, "BRE", "MCI", 1, 1], [14, "EVE", "FUL", 2, 1], [14, "NEW", "SUN", 2, 1], [14, "TOT", "ARS", 0, 3],
 ];
 
 // Solio Analytics projected goals: [gameweek, home, away, home projected, away projected]
@@ -684,6 +708,8 @@ const SOLIO = [
   [12, "LEE", "COV", 2.03, 0.88], [12, "IPS", "AVL", 1.32, 1.78], [12, "BHA", "NEW", 2.12, 1.09], [12, "FUL", "BOU", 1.34, 1.45], [12, "ARS", "MCI", 1.67, 1.15],
   [13, "COV", "IPS", 1.51, 1.39], [13, "HUL", "NFO", 1.06, 1.58], [13, "MCI", "LEE", 1.94, 1.08], [13, "AVL", "EVE", 1.71, 1.15], [13, "NEW", "MUN", 1.77, 1.60],
   [13, "CHE", "CRY", 2.16, 1.14], [13, "LIV", "SUN", 2.39, 0.74], [13, "BOU", "BHA", 1.68, 1.32], [13, "BRE", "ARS", 1.11, 1.65], [13, "TOT", "FUL", 1.74, 0.99],
+  [14, "CHE", "LIV", 1.47, 1.92], [14, "AVL", "CRY", 1.95, 1.10], [14, "MUN", "COV", 2.21, 1.15], [14, "BRE", "MCI", 1.41, 1.80], [14, "NEW", "SUN", 1.68, 0.97],
+  [14, "BOU", "HUL", 2.18, 0.75], [14, "LEE", "IPS", 2.07, 0.82], [14, "NFO", "BHA", 1.17, 1.43], [14, "EVE", "FUL", 1.41, 1.21], [14, "TOT", "ARS", 1.05, 1.57],
 ];
 // ────────────────────────────────────────────────────────────────────────
 
@@ -868,7 +894,7 @@ const SOLIO = [
       });
       const top = $('cap-top');
       if (all) {
-        top.textContent = `Gameweeks with results: ${doneGws.join(', ')}. The rest are listed with their picks and fill in once results are added.`;
+        top.textContent = doneGws.length === gws.length ? `All ${gws.length} gameweeks, ${CAPTAINS.length} picks.` : `Gameweeks with results: ${doneGws.join(', ')}. The rest are listed with their picks and fill in once results are added.`;
       } else if (!n) {
         top.textContent = 'Results for this gameweek haven’t been added yet. James’ picks are below in his order.';
       } else {
